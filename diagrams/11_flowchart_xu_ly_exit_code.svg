@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1600">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #2c3e50; }
+      .start-end { fill: #9b59b6; stroke: #8e44ad; stroke-width: 3; }
+      .process { fill: #3498db; stroke: #2980b9; stroke-width: 2; rx: 5; }
+      .decision { fill: #f39c12; stroke: #d68910; stroke-width: 2; }
+      .io { fill: #e67e22; stroke: #d35400; stroke-width: 2; rx: 5; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: white; text-anchor: middle; }
+      .arrow { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .label { font-family: Arial, sans-serif; font-size: 11px; fill: #34495e; }
+      .error { fill: #e74c3c; }
+      .success { fill: #27ae60; }
+      .warning { fill: #f39c12; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="700" y="30" class="title" text-anchor="middle">FLOWCHART - XỬ LÝ EXIT_CODE (handle_exit_code)</text>
+  
+  <!-- Start -->
+  <ellipse cx="700" cy="80" rx="100" ry="40" class="start-end"/>
+  <text x="700" y="88" class="text" font-size="13" font-weight="bold">Nhận exit_code</text>
+  <text x="700" y="105" class="text" font-size="10">handle_exit_code()</text>
+  
+  <!-- Determine Servo Index -->
+  <rect x="600" y="150" width="200" height="40" class="process"/>
+  <text x="700" y="175" class="text">Xác định servo_index</text>
+  <text x="700" y="190" class="text" font-size="10">Entry=0, Exit=1</text>
+  
+  <!-- Clear LCD -->
+  <rect x="600" y="220" width="200" height="40" class="io"/>
+  <text x="700" y="245" class="text">Xóa màn hình LCD</text>
+  
+  <!-- Check Exit Code -->
+  <polygon points="700,300 850,350 700,400 550,350" class="decision"/>
+  <text x="700" y="345" class="text" font-size="11">exit_code</text>
+  <text x="700" y="360" class="text" font-size="11">= ?</text>
+  
+  <!-- Exit Code -1: Error -->
+  <rect x="50" y="450" width="250" height="60" class="process error"/>
+  <text x="175" y="475" class="text" font-size="13" font-weight="bold">exit_code = "-1"</text>
+  <text x="175" y="495" class="text" font-size="11">SERVER ERROR</text>
+  <text x="175" y="510" class="text" font-size="10">Hiển thị "SERVER ERROR"</text>
+  
+  <!-- Exit Code 1: Success -->
+  <rect x="350" y="450" width="250" height="60" class="process success"/>
+  <text x="475" y="475" class="text" font-size="13" font-weight="bold">exit_code = "1"</text>
+  <text x="475" y="495" class="text" font-size="11">SUCCESS</text>
+  <text x="475" y="510" class="text" font-size="10">Hiển thị "WELCOME"/"GOOD BYE"</text>
+  
+  <!-- Exit Code 2: Inactive -->
+  <rect x="650" y="450" width="250" height="60" class="process warning"/>
+  <text x="775" y="475" class="text" font-size="13" font-weight="bold">exit_code = "2"</text>
+  <text x="775" y="495" class="text" font-size="11">INACTIVE CARD</text>
+  <text x="775" y="510" class="text" font-size="10">Chỉ hiển thị ở entry</text>
+  
+  <!-- Exit Code 3: Not Entry -->
+  <rect x="950" y="450" width="250" height="60" class="process warning"/>
+  <text x="1075" y="475" class="text" font-size="13" font-weight="bold">exit_code = "3"</text>
+  <text x="1075" y="495" class="text" font-size="11">NOT ENTRY YET</text>
+  <text x="1075" y="510" class="text" font-size="10">Chỉ hiển thị ở exit</text>
+  
+  <!-- Exit Code 4: Plate Mismatch -->
+  <rect x="1250" y="450" width="250" height="60" class="process" fill="#e67e22"/>
+  <text x="1375" y="475" class="text" font-size="13" font-weight="bold">exit_code = "4"</text>
+  <text x="1375" y="495" class="text" font-size="11">PLATE NOT MATCH</text>
+  <text x="1375" y="510" class="text" font-size="10">Hiển thị lỗi</text>
+  
+  <!-- Display LCD for -1, 2, 3, 4 -->
+  <rect x="600" y="550" width="200" height="40" class="io"/>
+  <text x="700" y="575" class="text">Hiển thị thông báo</text>
+  <text x="700" y="590" class="text" font-size="10">trên LCD</text>
+  
+  <!-- Success Path: Open Gate -->
+  <rect x="350" y="550" width="250" height="40" class="process success"/>
+  <text x="475" y="575" class="text">Mở cổng (servo_open)</text>
+  
+  <!-- Success Path: Start Timer -->
+  <rect x="350" y="620" width="250" height="40" class="process success"/>
+  <text x="475" y="645" class="text">Tạo timer 10 giây</text>
+  
+  <!-- Success Path: Wait Timer -->
+  <rect x="350" y="690" width="250" height="40" class="process success"/>
+  <text x="475" y="715" class="text">Chờ timer hết hạn</text>
+  
+  <!-- Success Path: Close Gate -->
+  <rect x="350" y="760" width="250" height="40" class="process success"/>
+  <text x="475" y="785" class="text">Đóng cổng (servo_close)</text>
+  
+  <!-- Wait 3 seconds -->
+  <rect x="600" y="830" width="200" height="40" class="process"/>
+  <text x="700" y="855" class="text">Chờ 3 giây</text>
+  
+  <!-- Return to Default -->
+  <rect x="600" y="900" width="200" height="40" class="io"/>
+  <text x="700" y="925" class="text">Quay về màn hình</text>
+  <text x="700" y="940" class="text" font-size="10">mặc định "PROCESSING.."</text>
+  
+  <!-- End -->
+  <ellipse cx="700" cy="980" rx="80" ry="40" class="start-end"/>
+  <text x="700" y="988" class="text" font-size="13" font-weight="bold">KẾT THÚC</text>
+  
+  <!-- Arrows -->
+  <line x1="700" y1="120" x2="700" y2="150" class="arrow"/>
+  <line x1="700" y1="190" x2="700" y2="220" class="arrow"/>
+  <line x1="700" y1="260" x2="700" y2="300" class="arrow"/>
+  <line x1="700" y1="400" x2="700" y2="450" class="arrow"/>
+  
+  <!-- Exit code branches -->
+  <line x1="175" y1="510" x2="175" y2="580" class="arrow"/>
+  <line x1="175" y1="580" x2="600" y2="570" class="arrow"/>
+  
+  <line x1="475" y1="510" x2="475" y2="550" class="arrow"/>
+  <line x1="475" y1="590" x2="475" y2="620" class="arrow"/>
+  <line x1="475" y1="660" x2="475" y2="690" class="arrow"/>
+  <line x1="475" y1="730" x2="475" y2="760" class="arrow"/>
+  <line x1="475" y1="800" x2="600" y2="850" class="arrow"/>
+  
+  <line x1="775" y1="510" x2="775" y2="580" class="arrow"/>
+  <line x1="775" y1="580" x2="600" y2="570" class="arrow"/>
+  
+  <line x1="1075" y1="510" x2="1075" y2="580" class="arrow"/>
+  <line x1="1075" y1="580" x2="600" y2="570" class="arrow"/>
+  
+  <line x1="1375" y1="510" x2="1375" y2="580" class="arrow"/>
+  <line x1="1375" y1="580" x2="600" y2="570" class="arrow"/>
+  
+  <line x1="700" y1="590" x2="700" y2="830" class="arrow"/>
+  <line x1="700" y1="870" x2="700" y2="900" class="arrow"/>
+  <line x1="700" y1="940" x2="700" y2="980" class="arrow"/>
+  
+  <!-- Exit code labels -->
+  <text x="50" y="440" class="label" fill="#e74c3c" font-weight="bold">-1: ERROR</text>
+  <text x="350" y="440" class="label" fill="#27ae60" font-weight="bold">1: SUCCESS</text>
+  <text x="650" y="440" class="label" fill="#f39c12" font-weight="bold">2: INACTIVE</text>
+  <text x="950" y="440" class="label" fill="#f39c12" font-weight="bold">3: NOT ENTRY</text>
+  <text x="1250" y="440" class="label" fill="#e67e22" font-weight="bold">4: PLATE MISMATCH</text>
+  
+  <!-- Note -->
+  <rect x="50" y="1050" width="1300" height="120" fill="#fff3cd" stroke="#ffc107" stroke-width="2" rx="5"/>
+  <text x="700" y="1080" class="label" text-anchor="middle" font-weight="bold" fill="#856404" font-size="13">GHI CHÚ:</text>
+  <text x="70" y="1105" class="label" fill="#856404" font-size="11">• exit_code = "1": Mở cổng và tự động đóng sau 10 giây bằng timer callback</text>
+  <text x="70" y="1125" class="label" fill="#856404" font-size="11">• exit_code = "2": Chỉ hiển thị ở entry gate, không mở cổng</text>
+  <text x="70" y="1145" class="label" fill="#856404" font-size="11">• exit_code = "3": Chỉ hiển thị ở exit gate, không mở cổng</text>
+  <text x="700" y="1105" class="label" fill="#856404" font-size="11">• exit_code = "-1": Lỗi server, không mở cổng</text>
+  <text x="700" y="1125" class="label" fill="#856404" font-size="11">• exit_code = "4": Biển số không khớp, không mở cổng</text>
+  <text x="700" y="1145" class="label" fill="#856404" font-size="11">• Tất cả các trường hợp đều hiển thị LCD 3 giây trước khi về mặc định</text>
+</svg>
+

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .device { fill: #3498db; stroke: #2980b9; stroke-width: 3; rx: 10; }
+      .device-text { font-family: Arial, sans-serif; font-size: 14px; fill: white; text-anchor: middle; }
+      .pin-box { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .pin-label { font-family: Arial, sans-serif; font-size: 11px; fill: white; text-anchor: middle; }
+      .signal-line { stroke: #34495e; stroke-width: 3; fill: none; }
+      .signal-label { font-family: Arial, sans-serif; font-size: 12px; fill: #34495e; font-weight: bold; }
+      .clock-wave { stroke: #e67e22; stroke-width: 2; fill: none; }
+      .data-wave { stroke: #27ae60; stroke-width: 2; fill: none; }
+      .cs-wave { stroke: #9b59b6; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  
+  <!-- Title -->
+  <text x="700" y="40" class="title" text-anchor="middle">GIAO TIẾP SPI VỚI RC522</text>
+  
+  <!-- ESP32 -->
+  <rect x="50" y="150" width="300" height="400" rx="15" class="device"/>
+  <text x="200" y="190" class="device-text" font-size="20" font-weight="bold">ESP32</text>
+  <text x="200" y="220" class="device-text" font-size="12">SPI Master</text>
+  
+  <!-- ESP32 Pins -->
+  <rect x="80" y="260" width="100" height="30" class="pin-box"/>
+  <text x="130" y="280" class="pin-label">GPIO 18</text>
+  <text x="200" y="280" class="device-text" font-size="11" text-anchor="start">SCK (Clock)</text>
+  
+  <rect x="80" y="310" width="100" height="30" class="pin-box"/>
+  <text x="130" y="330" class="pin-label">GPIO 23</text>
+  <text x="200" y="330" class="device-text" font-size="11" text-anchor="start">MOSI (Master Out)</text>
+  
+  <rect x="80" y="360" width="100" height="30" class="pin-box"/>
+  <text x="130" y="380" class="pin-label">GPIO 19</text>
+  <text x="200" y="380" class="device-text" font-size="11" text-anchor="start">MISO (Master In)</text>
+  
+  <rect x="80" y="410" width="100" height="30" class="pin-box" fill="#9b59b6" stroke="#8e44ad"/>
+  <text x="130" y="430" class="pin-label">GPIO 5</text>
+  <text x="200" y="430" class="device-text" font-size="11" text-anchor="start">CS1 (Entry)</text>
+  
+  <rect x="80" y="460" width="100" height="30" class="pin-box" fill="#9b59b6" stroke="#8e44ad"/>
+  <text x="130" y="480" class="pin-label">GPIO 25</text>
+  <text x="200" y="480" class="device-text" font-size="11" text-anchor="start">CS2 (Exit)</text>
+  
+  <!-- SPI Bus Lines -->
+  <line x1="350" y1="275" x2="1050" y2="275" class="signal-line" stroke="#e67e22"/>
+  <text x="700" y="270" class="signal-label" fill="#e67e22">SCK (Chung cho cả 2 RC522)</text>
+  
+  <line x1="350" y1="325" x2="1050" y2="325" class="signal-line" stroke="#27ae60"/>
+  <text x="700" y="320" class="signal-label" fill="#27ae60">MOSI (Chung cho cả 2 RC522)</text>
+  
+  <line x1="350" y1="375" x2="1050" y2="375" class="signal-line" stroke="#3498db"/>
+  <text x="700" y="370" class="signal-label" fill="#3498db">MISO (Chung cho cả 2 RC522)</text>
+  
+  <line x1="350" y1="425" x2="550" y2="425" class="signal-line" stroke="#9b59b6"/>
+  <text x="450" y="420" class="signal-label" fill="#9b59b6">CS1 → RC522 Scanner 1</text>
+  
+  <line x1="350" y1="475" x2="1050" y2="475" class="signal-line" stroke="#9b59b6"/>
+  <text x="700" y="470" class="signal-label" fill="#9b59b6">CS2 → RC522 Scanner 2</text>
+  
+  <!-- RC522 Scanner 1 -->
+  <rect x="550" y="150" width="250" height="300" rx="10" class="device"/>
+  <text x="675" y="190" class="device-text" font-size="18" font-weight="bold">RC522 Scanner 1</text>
+  <text x="675" y="220" class="device-text" font-size="12">Entry Gate</text>
+  
+  <rect x="570" y="260" width="80" height="25" fill="#2c3e50" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="610" y="277" class="pin-label" font-size="10">SCK</text>
+  
+  <rect x="570" y="310" width="80" height="25" fill="#2c3e50" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="610" y="327" class="pin-label" font-size="10">MOSI</text>
+  
+  <rect x="570" y="360" width="80" height="25" fill="#2c3e50" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="610" y="377" class="pin-label" font-size="10">MISO</text>
+  
+  <rect x="570" y="410" width="80" height="25" fill="#8e44ad" stroke="#6c3483" stroke-width="1"/>
+  <text x="610" y="427" class="pin-label" font-size="10">CS (SDA)</text>
+  
+  <!-- Antenna -->
+  <ellipse cx="675" cy="500" rx="100" ry="60" fill="none" stroke="#f39c12" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="675" y="505" class="device-text" font-size="11" fill="#f39c12">Antenna 13.56 MHz</text>
+  
+  <!-- RFID Card -->
+  <rect x="700" y="580" width="60" height="40" rx="5" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <text x="730" y="605" class="device-text" font-size="10">RFID Card</text>
+  <line x1="730" y1="620" x2="730" y2="560" stroke="#9b59b6" stroke-width="2" stroke-dasharray="3,3"/>
+  <text x="750" y="590" class="signal-label" fill="#9b59b6" font-size="10">Inductive Coupling</text>
+  
+  <!-- RC522 Scanner 2 -->
+  <rect x="1050" y="150" width="250" height="300" rx="10" class="device"/>
+  <text x="1175" y="190" class="device-text" font-size="18" font-weight="bold">RC522 Scanner 2</text>
+  <text x="1175" y="220" class="device-text" font-size="12">Exit Gate</text>
+  
+  <rect x="1070" y="260" width="80" height="25" fill="#2c3e50" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="1110" y="277" class="pin-label" font-size="10">SCK</text>
+  
+  <rect x="1070" y="310" width="80" height="25" fill="#2c3e50" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="1110" y="327" class="pin-label" font-size="10">MOSI</text>
+  
+  <rect x="1070" y="360" width="80" height="25" fill="#2c3e50" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="1110" y="377" class="pin-label" font-size="10">MISO</text>
+  
+  <rect x="1070" y="410" width="80" height="25" fill="#8e44ad" stroke="#6c3483" stroke-width="1"/>
+  <text x="1110" y="427" class="pin-label" font-size="10">CS (SDA)</text>
+  
+  <!-- Antenna 2 -->
+  <ellipse cx="1175" cy="500" rx="100" ry="60" fill="none" stroke="#f39c12" stroke-width="3" stroke-dasharray="5,5"/>
+  <text x="1175" y="505" class="device-text" font-size="11" fill="#f39c12">Antenna 13.56 MHz</text>
+  
+  <!-- Waveform Diagram -->
+  <rect x="50" y="650" width="1300" height="120" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+  <text x="700" y="680" class="title" text-anchor="middle" font-size="18" fill="#2c3e50">DẠNG SÓNG SPI</text>
+  
+  <!-- CS Signal -->
+  <path d="M 100 720 L 150 720 L 150 700 L 200 700 L 200 720 L 250 720" class="cs-wave"/>
+  <text x="100" y="715" class="signal-label" fill="#9b59b6" font-size="10">CS (LOW = Active)</text>
+  
+  <!-- SCK Signal -->
+  <path d="M 100 750 L 120 750 L 120 730 L 140 730 L 140 750 L 160 750 L 160 730 L 180 730 L 180 750 L 200 750 L 200 730 L 220 730 L 220 750 L 250 750" class="clock-wave"/>
+  <text x="100" y="745" class="signal-label" fill="#e67e22" font-size="10">SCK (Clock)</text>
+  
+  <!-- MOSI Signal -->
+  <path d="M 100 780 L 120 780 L 120 760 L 140 760 L 140 780 L 160 780 L 160 760 L 180 760 L 180 780 L 200 780 L 200 760 L 220 760 L 220 780 L 250 780" class="data-wave"/>
+  <text x="100" y="775" class="signal-label" fill="#27ae60" font-size="10">MOSI (Data Out)</text>
+  
+  <!-- Timing Labels -->
+  <text x="300" y="720" class="signal-label" fill="#2c3e50" font-size="11">CS được kéo LOW → Chọn thiết bị</text>
+  <text x="300" y="750" class="signal-label" fill="#2c3e50" font-size="11">SCK đồng bộ dữ liệu (CPOL=0, CPHA=0)</text>
+  <text x="300" y="780" class="signal-label" fill="#2c3e50" font-size="11">MOSI: ESP32 gửi lệnh/địa chỉ đến RC522</text>
+  
+  <!-- Explanation Box -->
+  <rect x="600" y="700" width="700" height="60" fill="#fff3cd" stroke="#ffc107" stroke-width="2" rx="5"/>
+  <text x="650" y="720" class="signal-label" fill="#856404" font-size="11" font-weight="bold">NGUYÊN LÝ:</text>
+  <text x="650" y="740" class="signal-label" fill="#856404" font-size="10">• SPI là giao tiếp đồng bộ, tốc độ cao (10MHz)</text>
+  <text x="650" y="755" class="signal-label" fill="#856404" font-size="10">• CS (Chip Select) phân biệt 2 RC522 trên cùng bus</text>
+  <text x="950" y="740" class="signal-label" fill="#856404" font-size="10">• MISO: RC522 gửi UID về ESP32</text>
+  <text x="950" y="755" class="signal-label" fill="#856404" font-size="10">• Chỉ 1 RC522 hoạt động tại 1 thời điểm (CS LOW)</text>
+</svg>

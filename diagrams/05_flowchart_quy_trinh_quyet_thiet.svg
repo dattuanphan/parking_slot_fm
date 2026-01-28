@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1200">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .start-end { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .process { fill: #3498db; stroke: #2980b9; stroke-width: 2; rx: 5; }
+      .decision { fill: #f39c12; stroke: #d68910; stroke-width: 2; }
+      .io { fill: #9b59b6; stroke: #8e44ad; stroke-width: 2; rx: 5; }
+      .text { font-family: Arial, sans-serif; font-size: 13px; fill: white; text-anchor: middle; }
+      .arrow { stroke: #34495e; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .label { font-family: Arial, sans-serif; font-size: 11px; fill: #34495e; }
+      .yes { fill: #27ae60; }
+      .no { fill: #e74c3c; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="700" y="40" class="title" text-anchor="middle">FLOWCHART - QUY TRÌNH XỬ LÝ THẺ RFID</text>
+  
+  <!-- Start -->
+  <ellipse cx="700" cy="100" rx="100" ry="50" class="start-end"/>
+  <text x="700" y="110" class="text" font-size="16" font-weight="bold">BẮT ĐẦU</text>
+  
+  <!-- Initialize System -->
+  <rect x="550" y="200" width="300" height="50" class="process"/>
+  <text x="700" y="230" class="text">Khởi tạo hệ thống (WiFi, MQTT, LCD, Servo, RC522)</text>
+  
+  <!-- Wait for Card -->
+  <rect x="550" y="300" width="300" height="50" class="process"/>
+  <text x="700" y="330" class="text">Chờ quét thẻ RFID</text>
+  
+  <!-- Card Detected? -->
+  <polygon points="700,400 800,450 700,500 600,450" class="decision"/>
+  <text x="700" y="450" class="text" font-size="12">Thẻ được</text>
+  <text x="700" y="465" class="text" font-size="12">phát hiện?</text>
+  
+  <!-- Read UID -->
+  <rect x="550" y="550" width="300" height="50" class="process"/>
+  <text x="700" y="580" class="text">Đọc UID từ thẻ RFID</text>
+  
+  <!-- Determine Gate -->
+  <polygon points="700,650 800,700 700,750 600,700" class="decision"/>
+  <text x="700" y="700" class="text" font-size="12">Scanner nào?</text>
+  <text x="700" y="715" class="text" font-size="11">Entry/Exit</text>
+  
+  <!-- Map RFID to Plate -->
+  <rect x="550" y="800" width="300" height="50" class="process"/>
+  <text x="700" y="830" class="text">Map RFID UID → Biển số xe</text>
+  
+  <!-- Get Current Time -->
+  <rect x="550" y="900" width="300" height="50" class="process"/>
+  <text x="700" y="930" class="text">Lấy thời gian hiện tại (SNTP)</text>
+  
+  <!-- Build JSON -->
+  <rect x="550" y="1000" width="300" height="50" class="io"/>
+  <text x="700" y="1030" class="text">Tạo JSON payload</text>
+  
+  <!-- MQTT Connected? -->
+  <polygon points="700,1100 800,1150 700,1200 600,1150" class="decision"/>
+  <text x="700" y="1150" class="text" font-size="12">MQTT</text>
+  <text x="700" y="1165" class="text" font-size="12">đã kết nối?</text>
+  
+  <!-- Publish MQTT -->
+  <rect x="550" y="1250" width="300" height="50" class="io"/>
+  <text x="700" y="1280" class="text">Publish lên MQTT topic</text>
+  
+  <!-- Wait for Response -->
+  <rect x="550" y="1350" width="300" height="50" class="process"/>
+  <text x="700" y="1380" class="text">Chờ response từ server</text>
+  
+  <!-- Receive Response -->
+  <rect x="550" y="1450" width="300" height="50" class="io"/>
+  <text x="700" y="1480" class="text">Nhận JSON response từ MQTT</text>
+  
+  <!-- Parse JSON -->
+  <rect x="550" y="1550" width="300" height="50" class="process"/>
+  <text x="700" y="1580" class="text">Parse JSON → Lấy exit_code</text>
+  
+  <!-- Handle Exit Code -->
+  <polygon points="700,1650 850,1720 700,1790 550,1720" class="decision"/>
+  <text x="700" y="1720" class="text" font-size="11">exit_code</text>
+  <text x="700" y="1735" class="text" font-size="11">= ?</text>
+  
+  <!-- Exit Code -1: Error -->
+  <rect x="50" y="1850" width="200" height="50" class="process" fill="#e74c3c"/>
+  <text x="150" y="1880" class="text" font-size="12">exit_code = -1</text>
+  <text x="150" y="1895" class="text" font-size="11">Hiển thị "SERVER ERROR"</text>
+  
+  <!-- Exit Code 1: Success -->
+  <rect x="300" y="1850" width="200" height="50" class="process" fill="#27ae60"/>
+  <text x="400" y="1875" class="text" font-size="12">exit_code = 1</text>
+  <text x="400" y="1890" class="text" font-size="11">Hiển thị "WELCOME"/</text>
+  <text x="400" y="1905" class="text" font-size="11">"GOOD BYE"</text>
+  
+  <!-- Exit Code 2: Inactive -->
+  <rect x="550" y="1850" width="200" height="50" class="process" fill="#f39c12"/>
+  <text x="650" y="1875" class="text" font-size="12">exit_code = 2</text>
+  <text x="650" y="1890" class="text" font-size="11">Hiển thị "INACTIVE</text>
+  <text x="650" y="1905" class="text" font-size="11">CARD" (entry)</text>
+  
+  <!-- Exit Code 3: Not Entry -->
+  <rect x="800" y="1850" width="200" height="50" class="process" fill="#f39c12"/>
+  <text x="900" y="1875" class="text" font-size="12">exit_code = 3</text>
+  <text x="900" y="1890" class="text" font-size="11">Hiển thị "NOT ENTRY</text>
+  <text x="900" y="1905" class="text" font-size="11">YET" (exit)</text>
+  
+  <!-- Exit Code 4: Plate Mismatch -->
+  <rect x="1050" y="1850" width="200" height="50" class="process" fill="#e67e22"/>
+  <text x="1150" y="1875" class="text" font-size="12">exit_code = 4</text>
+  <text x="1150" y="1890" class="text" font-size="11">Hiển thị "PLATE NOT</text>
+  <text x="1150" y="1905" class="text" font-size="11">MATCH"</text>
+  
+  <!-- Open Gate (if exit_code = 1) -->
+  <rect x="300" y="1950" width="200" height="50" class="process" fill="#27ae60"/>
+  <text x="400" y="1980" class="text" font-size="12">Mở cổng (Servo)</text>
+  
+  <!-- Start Timer -->
+  <rect x="300" y="2050" width="200" height="50" class="process" fill="#27ae60"/>
+  <text x="400" y="2080" class="text" font-size="12">Bật timer 10 giây</text>
+  
+  <!-- Timer Expired -->
+  <rect x="300" y="2150" width="200" height="50" class="process" fill="#27ae60"/>
+  <text x="400" y="2180" class="text" font-size="12">Timer hết hạn</text>
+  
+  <!-- Close Gate -->
+  <rect x="300" y="2250" width="200" height="50" class="process" fill="#27ae60"/>
+  <text x="400" y="2280" class="text" font-size="12">Đóng cổng (Servo)</text>
+  
+  <!-- Display LCD 3s -->
+  <rect x="550" y="2000" width="300" height="50" class="io"/>
+  <text x="700" y="2030" class="text">Hiển thị LCD 3 giây</text>
+  
+  <!-- Return to Default -->
+  <rect x="550" y="2100" width="300" height="50" class="process"/>
+  <text x="700" y="2130" class="text">Quay về màn hình mặc định</text>
+  
+  <!-- Loop Back -->
+  <rect x="550" y="2200" width="300" height="50" class="process"/>
+  <text x="700" y="2230" class="text">Quay lại chờ quét thẻ</text>
+  
+  <!-- End -->
+  <ellipse cx="700" cy="2300" rx="100" ry="50" class="start-end"/>
+  <text x="700" y="2310" class="text" font-size="16" font-weight="bold">KẾT THÚC</text>
+  
+  <!-- Arrows -->
+  <line x1="700" y1="150" x2="700" y2="200" class="arrow"/>
+  <line x1="700" y1="250" x2="700" y2="300" class="arrow"/>
+  <line x1="700" y1="350" x2="700" y2="400" class="arrow"/>
+  <line x1="700" y1="500" x2="700" y2="550" class="arrow"/>
+  <line x1="700" y1="600" x2="700" y2="650" class="arrow"/>
+  <line x1="700" y1="750" x2="700" y2="800" class="arrow"/>
+  <line x1="700" y1="850" x2="700" y2="900" class="arrow"/>
+  <line x1="700" y1="950" x2="700" y2="1000" class="arrow"/>
+  <line x1="700" y1="1050" x2="700" y2="1100" class="arrow"/>
+  <line x1="700" y1="1200" x2="700" y2="1250" class="arrow"/>
+  <line x1="700" y1="1300" x2="700" y2="1350" class="arrow"/>
+  <line x1="700" y1="1400" x2="700" y2="1450" class="arrow"/>
+  <line x1="700" y1="1500" x2="700" y2="1550" class="arrow"/>
+  <line x1="700" y1="1600" x2="700" y2="1650" class="arrow"/>
+  <line x1="700" y1="1790" x2="700" y2="1850" class="arrow"/>
+  
+  <!-- Decision arrows -->
+  <line x1="600" y1="450" x2="50" y2="450" class="arrow" stroke="#e74c3c"/>
+  <text x="300" y="445" class="label" fill="#e74c3c">KHÔNG</text>
+  <line x1="50" y1="450" x2="50" y2="300" class="arrow" stroke="#e74c3c"/>
+  <line x1="50" y1="300" x2="550" y2="325" class="arrow" stroke="#e74c3c"/>
+  
+  <line x1="800" y1="450" x2="700" y2="550" class="arrow" stroke="#27ae60"/>
+  <text x="750" y="500" class="label" fill="#27ae60">CÓ</text>
+  
+  <line x1="600" y1="700" x2="550" y2="800" class="arrow"/>
+  <line x1="800" y1="700" x2="550" y2="800" class="arrow"/>
+  
+  <line x1="600" y1="1150" x2="50" y2="1150" class="arrow" stroke="#e74c3c"/>
+  <text x="300" y="1145" class="label" fill="#e74c3c">KHÔNG</text>
+  <line x1="50" y1="1150" x2="50" y2="300" class="arrow" stroke="#e74c3c"/>
+  
+  <line x1="800" y1="1150" x2="700" y2="1250" class="arrow" stroke="#27ae60"/>
+  <text x="750" y="1200" class="label" fill="#27ae60">CÓ</text>
+  
+  <!-- Exit code branches -->
+  <line x1="150" y1="1900" x2="150" y2="2000" class="arrow"/>
+  <line x1="150" y1="2000" x2="550" y2="2025" class="arrow"/>
+  
+  <line x1="400" y1="1900" x2="400" y2="1950" class="arrow"/>
+  <line x1="400" y1="2000" x2="400" y2="2050" class="arrow"/>
+  <line x1="400" y1="2100" x2="400" y2="2150" class="arrow"/>
+  <line x1="400" y1="2200" x2="400" y2="2250" class="arrow"/>
+  <line x1="400" y1="2300" x2="550" y2="2025" class="arrow"/>
+  
+  <line x1="650" y1="1900" x2="550" y2="2025" class="arrow"/>
+  <line x1="900" y1="1900" x2="550" y2="2025" class="arrow"/>
+  <line x1="1150" y1="1900" x2="550" y2="2025" class="arrow"/>
+  
+  <line x1="700" y1="2050" x2="700" y2="2100" class="arrow"/>
+  <line x1="700" y1="2150" x2="700" y2="2200" class="arrow"/>
+  <line x1="700" y1="2250" x2="700" y2="2300" class="arrow"/>
+  
+  <!-- Exit code labels -->
+  <text x="100" y="1830" class="label" fill="#e74c3c" font-weight="bold">-1: ERROR</text>
+  <text x="350" y="1830" class="label" fill="#27ae60" font-weight="bold">1: SUCCESS</text>
+  <text x="600" y="1830" class="label" fill="#f39c12" font-weight="bold">2: INACTIVE</text>
+  <text x="850" y="1830" class="label" fill="#f39c12" font-weight="bold">3: NOT ENTRY</text>
+  <text x="1100" y="1830" class="label" fill="#e67e22" font-weight="bold">4: PLATE MISMATCH</text>
+</svg>

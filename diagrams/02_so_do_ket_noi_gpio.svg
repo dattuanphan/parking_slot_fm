@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .esp32-pin { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+      .pin-label { font-family: Arial, sans-serif; font-size: 11px; fill: white; text-anchor: middle; }
+      .pin-number { font-family: Arial, sans-serif; font-size: 10px; fill: #2c3e50; text-anchor: middle; font-weight: bold; }
+      .device-box { fill: #3498db; stroke: #2980b9; stroke-width: 2; rx: 5; }
+      .device-text { font-family: Arial, sans-serif; font-size: 13px; fill: white; text-anchor: middle; }
+      .connection-line { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .wire-label { font-family: Arial, sans-serif; font-size: 11px; fill: #34495e; }
+      .spi-bus { stroke: #e67e22; stroke-width: 3; }
+      .i2c-bus { stroke: #27ae60; stroke-width: 3; }
+      .pwm-line { stroke: #9b59b6; stroke-width: 3; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="700" y="40" class="title" text-anchor="middle">SƠ ĐỒ KẾT NỐI GPIO ESP32</text>
+  
+  <!-- ESP32 Board -->
+  <rect x="500" y="100" width="400" height="500" rx="15" fill="#e74c3c" stroke="#c0392b" stroke-width="4"/>
+  <text x="700" y="140" class="title" text-anchor="middle" fill="white" font-size="24">ESP32</text>
+  
+  <!-- GPIO Pins -->
+  <!-- GPIO 2 - Servo 1 -->
+  <rect x="520" y="180" width="60" height="30" class="esp32-pin"/>
+  <text x="550" y="200" class="pin-label">GPIO 2</text>
+  <text x="550" y="225" class="pin-number">PWM</text>
+  
+  <!-- GPIO 4 - Servo 2 -->
+  <rect x="600" y="180" width="60" height="30" class="esp32-pin"/>
+  <text x="630" y="200" class="pin-label">GPIO 4</text>
+  <text x="630" y="225" class="pin-number">PWM</text>
+  
+  <!-- GPIO 5 - RC522 CS1 -->
+  <rect x="680" y="180" width="60" height="30" class="esp32-pin"/>
+  <text x="710" y="200" class="pin-label">GPIO 5</text>
+  <text x="710" y="225" class="pin-number">SPI CS1</text>
+  
+  <!-- GPIO 18 - SPI SCK -->
+  <rect x="520" y="240" width="60" height="30" class="esp32-pin"/>
+  <text x="550" y="260" class="pin-label">GPIO 18</text>
+  <text x="550" y="285" class="pin-number">SPI SCK</text>
+  
+  <!-- GPIO 19 - SPI MISO -->
+  <rect x="600" y="240" width="60" height="30" class="esp32-pin"/>
+  <text x="630" y="260" class="pin-label">GPIO 19</text>
+  <text x="630" y="285" class="pin-number">SPI MISO</text>
+  
+  <!-- GPIO 21 - I2C SDA -->
+  <rect x="680" y="240" width="60" height="30" class="esp32-pin"/>
+  <text x="710" y="260" class="pin-label">GPIO 21</text>
+  <text x="710" y="285" class="pin-number">I2C SDA</text>
+  
+  <!-- GPIO 22 - I2C SCL -->
+  <rect x="760" y="240" width="60" height="30" class="esp32-pin"/>
+  <text x="790" y="260" class="pin-label">GPIO 22</text>
+  <text x="790" y="285" class="pin-number">I2C SCL</text>
+  
+  <!-- GPIO 23 - SPI MOSI -->
+  <rect x="520" y="300" width="60" height="30" class="esp32-pin"/>
+  <text x="550" y="320" class="pin-label">GPIO 23</text>
+  <text x="550" y="345" class="pin-number">SPI MOSI</text>
+  
+  <!-- GPIO 25 - RC522 CS2 -->
+  <rect x="600" y="300" width="60" height="30" class="esp32-pin"/>
+  <text x="630" y="320" class="pin-label">GPIO 25</text>
+  <text x="630" y="345" class="pin-number">SPI CS2</text>
+  
+  <!-- GND -->
+  <rect x="680" y="300" width="60" height="30" fill="#34495e" stroke="#2c3e50" stroke-width="2"/>
+  <text x="710" y="320" class="pin-label">GND</text>
+  
+  <!-- 3.3V -->
+  <rect x="760" y="300" width="60" height="30" fill="#f39c12" stroke="#d68910" stroke-width="2"/>
+  <text x="790" y="320" class="pin-label">3.3V</text>
+  
+  <!-- 5V -->
+  <rect x="520" y="360" width="60" height="30" fill="#e67e22" stroke="#d35400" stroke-width="2"/>
+  <text x="550" y="380" class="pin-label">5V</text>
+  
+  <!-- WiFi Antenna (symbolic) -->
+  <path d="M 700 450 L 700 420 M 680 430 L 720 430 M 690 440 L 710 440" 
+        stroke="white" stroke-width="2" fill="none"/>
+  <text x="700" y="480" class="pin-label" fill="white">WiFi</text>
+  
+  <!-- RC522 Scanner 1 -->
+  <rect x="50" y="100" width="180" height="200" rx="5" class="device-box"/>
+  <text x="140" y="130" class="device-text" font-size="16" font-weight="bold">RC522 Scanner 1</text>
+  <text x="140" y="155" class="device-text" font-size="12">Entry Gate</text>
+  <rect x="60" y="170" width="160" height="20" fill="#2c3e50"/>
+  <text x="140" y="185" class="device-text" font-size="10">CS → GPIO 5</text>
+  <text x="140" y="205" class="device-text" font-size="10">SCK → GPIO 18</text>
+  <text x="140" y="225" class="device-text" font-size="10">MOSI → GPIO 23</text>
+  <text x="140" y="245" class="device-text" font-size="10">MISO → GPIO 19</text>
+  <text x="140" y="265" class="device-text" font-size="10">VCC → 3.3V</text>
+  <text x="140" y="285" class="device-text" font-size="10">GND → GND</text>
+  
+  <!-- RC522 Scanner 2 -->
+  <rect x="1170" y="100" width="180" height="200" rx="5" class="device-box"/>
+  <text x="1260" y="130" class="device-text" font-size="16" font-weight="bold">RC522 Scanner 2</text>
+  <text x="1260" y="155" class="device-text" font-size="12">Exit Gate</text>
+  <rect x="1180" y="170" width="160" height="20" fill="#2c3e50"/>
+  <text x="1260" y="185" class="device-text" font-size="10">CS → GPIO 25</text>
+  <text x="1260" y="205" class="device-text" font-size="10">SCK → GPIO 18</text>
+  <text x="1260" y="225" class="device-text" font-size="10">MOSI → GPIO 23</text>
+  <text x="1260" y="245" class="device-text" font-size="10">MISO → GPIO 19</text>
+  <text x="1260" y="265" class="device-text" font-size="10">VCC → 3.3V</text>
+  <text x="1260" y="285" class="device-text" font-size="10">GND → GND</text>
+  
+  <!-- LCD I2C -->
+  <rect x="50" y="400" width="200" height="180" rx="5" class="device-box"/>
+  <text x="150" y="430" class="device-text" font-size="16" font-weight="bold">LCD 16x2</text>
+  <text x="150" y="455" class="device-text" font-size="12">I2C Module</text>
+  <rect x="60" y="470" width="180" height="100" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+  <text x="150" y="490" class="device-text" font-size="10" fill="#00ff00">PROCESSING..</text>
+  <text x="150" y="510" class="device-text" font-size="10" fill="#00ff00">                </text>
+  <text x="150" y="530" class="device-text" font-size="9">SDA → GPIO 21</text>
+  <text x="150" y="550" class="device-text" font-size="9">SCL → GPIO 22</text>
+  <text x="150" y="570" class="device-text" font-size="9">VCC → 5V/3.3V</text>
+  
+  <!-- Servo 1 -->
+  <rect x="350" y="400" width="120" height="180" rx="5" class="device-box"/>
+  <text x="410" y="430" class="device-text" font-size="14" font-weight="bold">Servo 1</text>
+  <text x="410" y="455" class="device-text" font-size="12">Entry Gate</text>
+  <circle cx="410" cy="500" r="30" fill="#ecf0f1" stroke="#34495e" stroke-width="2"/>
+  <line x1="410" y1="500" x2="440" y2="500" stroke="#34495e" stroke-width="3"/>
+  <text x="410" y="550" class="device-text" font-size="10">PWM → GPIO 2</text>
+  <text x="410" y="570" class="device-text" font-size="10">VCC → 5V</text>
+  
+  <!-- Servo 2 -->
+  <rect x="930" y="400" width="120" height="180" rx="5" class="device-box"/>
+  <text x="990" y="430" class="device-text" font-size="14" font-weight="bold">Servo 2</text>
+  <text x="990" y="455" class="device-text" font-size="12">Exit Gate</text>
+  <circle cx="990" cy="500" r="30" fill="#ecf0f1" stroke="#34495e" stroke-width="2"/>
+  <line x1="990" y1="500" x2="1020" y2="500" stroke="#34495e" stroke-width="3"/>
+  <text x="990" y="550" class="device-text" font-size="10">PWM → GPIO 4</text>
+  <text x="990" y="570" class="device-text" font-size="10">VCC → 5V</text>
+  
+  <!-- Connection Lines - SPI Bus -->
+  <line x1="230" y1="195" x2="520" y2="195" class="spi-bus"/>
+  <text x="350" y="190" class="wire-label" fill="#e67e22" font-weight="bold">SPI CS1</text>
+  
+  <line x1="230" y1="255" x2="520" y2="255" class="spi-bus"/>
+  <text x="350" y="250" class="wire-label" fill="#e67e22" font-weight="bold">SPI SCK</text>
+  
+  <line x1="230" y1="315" x2="520" y2="315" class="spi-bus"/>
+  <text x="350" y="310" class="wire-label" fill="#e67e22" font-weight="bold">SPI MOSI</text>
+  
+  <line x1="230" y1="270" x2="600" y2="255" class="spi-bus"/>
+  <text x="400" y="260" class="wire-label" fill="#e67e22" font-weight="bold">SPI MISO</text>
+  
+  <line x1="1170" y1="195" x2="900" y2="195" class="spi-bus"/>
+  <text x="1000" y="190" class="wire-label" fill="#e67e22" font-weight="bold">SPI CS2</text>
+  
+  <line x1="1170" y1="255" x2="900" y2="255" class="spi-bus"/>
+  <line x1="1170" y1="315" x2="900" y2="315" class="spi-bus"/>
+  <line x1="1170" y1="270" x2="900" y2="255" class="spi-bus"/>
+  
+  <!-- Connection Lines - I2C -->
+  <line x1="250" y1="490" x2="680" y2="255" class="i2c-bus"/>
+  <text x="450" y="370" class="wire-label" fill="#27ae60" font-weight="bold">I2C SDA</text>
+  
+  <line x1="250" y1="490" x2="760" y2="255" class="i2c-bus"/>
+  <text x="500" y="370" class="wire-label" fill="#27ae60" font-weight="bold">I2C SCL</text>
+  
+  <!-- Connection Lines - PWM -->
+  <line x1="470" y1="490" x2="550" y2="195" class="pwm-line"/>
+  <text x="500" y="340" class="wire-label" fill="#9b59b6" font-weight="bold">PWM 50Hz</text>
+  
+  <line x1="930" y1="490" x2="630" y2="195" class="pwm-line"/>
+  <text x="750" y="340" class="wire-label" fill="#9b59b6" font-weight="bold">PWM 50Hz</text>
+  
+  <!-- Power Lines -->
+  <line x1="250" y1="285" x2="710" y2="315" stroke="#f39c12" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="250" y1="285" x2="710" y2="330" stroke="#f39c12" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="1170" y1="285" x2="710" y2="315" stroke="#f39c12" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="1170" y1="285" x2="710" y2="330" stroke="#f39c12" stroke-width="2" stroke-dasharray="3,3"/>
+  
+  <line x1="250" y1="570" x2="550" y2="375" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="470" y1="570" x2="550" y2="375" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="930" y1="570" x2="630" y2="375" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3"/>
+  
+  <!-- Legend -->
+  <rect x="50" y="700" width="300" height="150" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+  <text x="200" y="730" class="title" text-anchor="middle" font-size="18" fill="#2c3e50">CHÚ THÍCH</text>
+  <line x1="70" y1="750" x2="100" y2="750" class="spi-bus"/>
+  <text x="110" y="755" class="wire-label" fill="#2c3e50">SPI Bus (chung cho 2 RC522)</text>
+  <line x1="70" y1="780" x2="100" y2="780" class="i2c-bus"/>
+  <text x="110" y="785" class="wire-label" fill="#2c3e50">I2C Bus (LCD)</text>
+  <line x1="70" y1="810" x2="100" y2="810" class="pwm-line"/>
+  <text x="110" y="815" class="wire-label" fill="#2c3e50">PWM (Servo motors)</text>
+  <line x1="70" y1="840" x2="100" y2="840" stroke="#f39c12" stroke-width="2" stroke-dasharray="3,3"/>
+  <text x="110" y="845" class="wire-label" fill="#2c3e50">Nguồn 3.3V</text>
+</svg>

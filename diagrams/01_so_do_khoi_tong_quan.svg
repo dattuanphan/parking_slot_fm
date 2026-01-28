@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #2c3e50; }
+      .box { fill: #3498db; stroke: #2980b9; stroke-width: 2; }
+      .box-text { font-family: Arial, sans-serif; font-size: 14px; fill: white; text-anchor: middle; }
+      .line { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .label { font-family: Arial, sans-serif; font-size: 12px; fill: #34495e; }
+      .esp32 { fill: #e74c3c; stroke: #c0392b; stroke-width: 3; }
+      .peripheral { fill: #27ae60; stroke: #229954; stroke-width: 2; }
+      .network { fill: #f39c12; stroke: #d68910; stroke-width: 2; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="600" y="30" class="title" text-anchor="middle">SƠ ĐỒ KHỐI TỔNG QUAN HỆ THỐNG</text>
+  
+  <!-- ESP32 Central -->
+  <rect x="450" y="100" width="300" height="150" rx="10" class="esp32"/>
+  <text x="600" y="150" class="box-text" font-size="20" font-weight="bold">ESP32</text>
+  <text x="600" y="175" class="box-text" font-size="12">Dual-Core 240MHz</text>
+  <text x="600" y="195" class="box-text" font-size="12">WiFi + Bluetooth</text>
+  <text x="600" y="215" class="box-text" font-size="12">GPIO, SPI, I2C, PWM</text>
+  <text x="600" y="235" class="box-text" font-size="12">FreeRTOS</text>
+  
+  <!-- RFID Scanner 1 (Entry) -->
+  <rect x="50" y="300" width="200" height="100" rx="5" class="peripheral"/>
+  <text x="150" y="330" class="box-text" font-size="14" font-weight="bold">RC522 Scanner 1</text>
+  <text x="150" y="350" class="box-text" font-size="12">Entry Gate</text>
+  <text x="150" y="370" class="box-text" font-size="12">13.56 MHz RFID</text>
+  <text x="150" y="390" class="box-text" font-size="12">SPI (CS: GPIO 5)</text>
+  
+  <!-- RFID Scanner 2 (Exit) -->
+  <rect x="950" y="300" width="200" height="100" rx="5" class="peripheral"/>
+  <text x="1050" y="330" class="box-text" font-size="14" font-weight="bold">RC522 Scanner 2</text>
+  <text x="1050" y="350" class="box-text" font-size="12">Exit Gate</text>
+  <text x="1050" y="370" class="box-text" font-size="12">13.56 MHz RFID</text>
+  <text x="1050" y="390" class="box-text" font-size="12">SPI (CS: GPIO 25)</text>
+  
+  <!-- LCD Display -->
+  <rect x="50" y="500" width="200" height="100" rx="5" class="peripheral"/>
+  <text x="150" y="530" class="box-text" font-size="14" font-weight="bold">LCD 16x2</text>
+  <text x="150" y="550" class="box-text" font-size="12">I2C Module</text>
+  <text x="150" y="570" class="box-text" font-size="12">Address: 0x27</text>
+  <text x="150" y="590" class="box-text" font-size="12">GPIO 21, 22</text>
+  
+  <!-- Servo 1 (Entry) -->
+  <rect x="350" y="500" width="150" height="100" rx="5" class="peripheral"/>
+  <text x="425" y="530" class="box-text" font-size="14" font-weight="bold">Servo Motor 1</text>
+  <text x="425" y="550" class="box-text" font-size="12">Entry Gate</text>
+  <text x="425" y="570" class="box-text" font-size="12">PWM 50Hz</text>
+  <text x="425" y="590" class="box-text" font-size="12">GPIO 2</text>
+  
+  <!-- Servo 2 (Exit) -->
+  <rect x="700" y="500" width="150" height="100" rx="5" class="peripheral"/>
+  <text x="775" y="530" class="box-text" font-size="14" font-weight="bold">Servo Motor 2</text>
+  <text x="775" y="550" class="box-text" font-size="12">Exit Gate</text>
+  <text x="775" y="570" class="box-text" font-size="12">PWM 50Hz</text>
+  <text x="775" y="590" class="box-text" font-size="12">GPIO 4</text>
+  
+  <!-- MQTT Broker -->
+  <rect x="950" y="500" width="200" height="100" rx="5" class="network"/>
+  <text x="1050" y="530" class="box-text" font-size="14" font-weight="bold">MQTT Broker</text>
+  <text x="1050" y="550" class="box-text" font-size="12">103.126.162.37</text>
+  <text x="1050" y="570" class="box-text" font-size="12">Port: 1883</text>
+  <text x="1050" y="590" class="box-text" font-size="12">WiFi Connection</text>
+  
+  <!-- Connection Lines -->
+  <line x1="250" y1="350" x2="450" y2="175" class="line"/>
+  <text x="300" y="250" class="label">SPI</text>
+  
+  <line x1="950" y1="350" x2="750" y2="175" class="line"/>
+  <text x="800" y="250" class="label">SPI</text>
+  
+  <line x1="250" y1="550" x2="500" y2="250" class="line"/>
+  <text x="350" y="400" class="label">I2C</text>
+  
+  <line x1="500" y1="250" x2="425" y2="500" class="line"/>
+  <text x="450" y="375" class="label">PWM</text>
+  
+  <line x1="700" y1="250" x2="775" y2="500" class="line"/>
+  <text x="750" y="375" class="label">PWM</text>
+  
+  <line x1="750" y1="175" x2="1050" y2="550" class="line"/>
+  <text x="900" y="350" class="label">WiFi/MQTT</text>
+  
+  <!-- RFID Cards -->
+  <ellipse cx="50" cy="200" rx="30" ry="20" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <text x="50" y="205" class="label" text-anchor="middle" fill="white" font-size="10">RFID Card</text>
+  <line x1="80" y1="200" x2="100" y2="300" stroke="#9b59b6" stroke-width="2" stroke-dasharray="5,5"/>
+  
+  <ellipse cx="1150" cy="200" rx="30" ry="20" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <text x="1150" y="205" class="label" text-anchor="middle" fill="white" font-size="10">RFID Card</text>
+  <line x1="1120" y1="200" x2="1100" y2="300" stroke="#9b59b6" stroke-width="2" stroke-dasharray="5,5"/>
+</svg>

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #2c3e50; }
+      .start-end { fill: #27ae60; stroke: #229954; stroke-width: 3; }
+      .process { fill: #3498db; stroke: #2980b9; stroke-width: 2; rx: 5; }
+      .decision { fill: #f39c12; stroke: #d68910; stroke-width: 2; }
+      .io { fill: #e67e22; stroke: #d35400; stroke-width: 2; rx: 5; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: white; text-anchor: middle; }
+      .arrow { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .label { font-family: Arial, sans-serif; font-size: 11px; fill: #34495e; }
+      .success { fill: #27ae60; }
+      .error { fill: #e74c3c; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="500" y="30" class="title" text-anchor="middle">FLOWCHART - KẾT NỐI WIFI VỚI RETRY MECHANISM</text>
+  
+  <!-- Start -->
+  <ellipse cx="500" cy="80" rx="100" ry="40" class="start-end"/>
+  <text x="500" y="88" class="text" font-size="13" font-weight="bold">BẮT ĐẦU</text>
+  <text x="500" y="105" class="text" font-size="10">wifi_init_start()</text>
+  
+  <!-- Create Event Group -->
+  <rect x="400" y="150" width="200" height="40" class="process"/>
+  <text x="500" y="175" class="text">Tạo Event Group</text>
+  
+  <!-- Init ESP-NETIF -->
+  <rect x="400" y="220" width="200" height="40" class="process"/>
+  <text x="500" y="245" class="text">Khởi tạo ESP-NETIF</text>
+  
+  <!-- Create Event Loop -->
+  <rect x="400" y="290" width="200" height="40" class="process"/>
+  <text x="500" y="315" class="text">Tạo Event Loop mặc định</text>
+  
+  <!-- Create WiFi Station -->
+  <rect x="400" y="360" width="200" height="40" class="process"/>
+  <text x="500" y="385" class="text">Tạo WiFi Station interface</text>
+  
+  <!-- Configure WiFi -->
+  <rect x="400" y="430" width="200" height="50" class="process"/>
+  <text x="500" y="455" class="text">Cấu hình WiFi</text>
+  <text x="500" y="470" class="text" font-size="10">SSID, Password, Auth mode</text>
+  
+  <!-- Register Event Handlers -->
+  <rect x="400" y="510" width="200" height="50" class="process"/>
+  <text x="500" y="535" class="text">Đăng ký Event Handlers</text>
+  <text x="500" y="550" class="text" font-size="10">WIFI_EVENT, IP_EVENT</text>
+  
+  <!-- Start WiFi -->
+  <rect x="400" y="590" width="200" height="40" class="process"/>
+  <text x="500" y="615" class="text">Bắt đầu WiFi</text>
+  
+  <!-- Wait for Connection -->
+  <rect x="400" y="660" width="200" height="40" class="io"/>
+  <text x="500" y="685" class="text">Chờ kết nối</text>
+  <text x="500" y="700" class="text" font-size="10">(Event Group)</text>
+  
+  <!-- Check Result -->
+  <polygon points="500,740 600,780 500,820 400,780" class="decision"/>
+  <text x="500" y="775" class="text" font-size="11">Kết nối</text>
+  <text x="500" y="790" class="text" font-size="11">thành công?</text>
+  
+  <!-- Success -->
+  <rect x="400" y="860" width="200" height="40" class="process success"/>
+  <text x="500" y="885" class="text">WiFi đã kết nối</text>
+  
+  <!-- End Success -->
+  <ellipse cx="500" cy="940" rx="80" ry="40" class="start-end success"/>
+  <text x="500" y="948" class="text" font-size="13" font-weight="bold">THÀNH CÔNG</text>
+  
+  <!-- Event Handler Flow -->
+  <text x="500" y="1020" class="title" text-anchor="middle" font-size="18">WIFI EVENT HANDLER</text>
+  
+  <!-- Event: STA_START -->
+  <rect x="50" y="1060" width="200" height="40" class="process"/>
+  <text x="150" y="1085" class="text">WIFI_EVENT_STA_START</text>
+  
+  <!-- Auto Connect -->
+  <rect x="50" y="1120" width="200" height="40" class="process"/>
+  <text x="150" y="1145" class="text">Tự động kết nối</text>
+  <text x="150" y="1160" class="text" font-size="10">esp_wifi_connect()</text>
+  
+  <!-- Event: DISCONNECTED -->
+  <rect x="400" y="1060" width="200" height="40" class="process"/>
+  <text x="500" y="1085" class="text">WIFI_EVENT_STA_DISCONNECTED</text>
+  
+  <!-- Check Retry Count -->
+  <polygon points="500,1140 600,1180 500,1220 400,1180" class="decision"/>
+  <text x="500" y="1175" class="text" font-size="11">retry_num</text>
+  <text x="500" y="1190" class="text" font-size="11">&lt; 10?</text>
+  
+  <!-- Retry Connect -->
+  <rect x="400" y="1260" width="200" height="40" class="process"/>
+  <text x="500" y="1285" class="text">Kết nối lại</text>
+  <text x="500" y="1300" class="text" font-size="10">retry_num++</text>
+  
+  <!-- Set Fail Bit -->
+  <rect x="400" y="1340" width="200" height="40" class="process error"/>
+  <text x="500" y="1365" class="text">Set WIFI_FAIL_BIT</text>
+  
+  <!-- Event: GOT_IP -->
+  <rect x="750" y="1060" width="200" height="40" class="process success"/>
+  <text x="850" y="1085" class="text">IP_EVENT_STA_GOT_IP</text>
+  
+  <!-- Reset Retry -->
+  <rect x="750" y="1120" width="200" height="40" class="process success"/>
+  <text x="850" y="1145" class="text">Reset retry_num = 0</text>
+  
+  <!-- Set Connected Bit -->
+  <rect x="750" y="1180" width="200" height="40" class="process success"/>
+  <text x="850" y="1205" class="text">Set WIFI_CONNECTED_BIT</text>
+  
+  <!-- Arrows -->
+  <line x1="500" y1="120" x2="500" y2="150" class="arrow"/>
+  <line x1="500" y1="190" x2="500" y2="220" class="arrow"/>
+  <line x1="500" y1="260" x2="500" y2="290" class="arrow"/>
+  <line x1="500" y1="330" x2="500" y2="360" class="arrow"/>
+  <line x1="500" y1="400" x2="500" y2="430" class="arrow"/>
+  <line x1="500" y1="480" x2="500" y2="510" class="arrow"/>
+  <line x1="500" y1="560" x2="500" y2="590" class="arrow"/>
+  <line x1="500" y1="630" x2="500" y2="660" class="arrow"/>
+  <line x1="500" y1="700" x2="500" y2="740" class="arrow"/>
+  <line x1="500" y1="820" x2="500" y2="860" class="arrow"/>
+  <line x1="500" y1="900" x2="500" y2="940" class="arrow"/>
+  
+  <!-- Decision arrows -->
+  <line x1="400" y1="780" x2="200" y2="780" class="arrow" stroke="#e74c3c"/>
+  <text x="280" y="775" class="label" fill="#e74c3c">KHÔNG</text>
+  <text x="280" y="790" class="label" fill="#e74c3c" font-size="9">(WIFI_FAIL_BIT)</text>
+  <line x1="200" y1="780" x2="200" y2="940" class="arrow" stroke="#e74c3c"/>
+  <text x="200" y="948" class="text" font-size="13" font-weight="bold" fill="white">THẤT BẠI</text>
+  
+  <line x1="600" y1="780" x2="500" y2="860" class="arrow" stroke="#27ae60"/>
+  <text x="560" y="820" class="label" fill="#27ae60">CÓ</text>
+  
+  <!-- Event handler arrows -->
+  <line x1="150" y1="1100" x2="150" y2="1120" class="arrow"/>
+  <line x1="150" y1="1160" x2="150" y2="1180" class="arrow"/>
+  <line x1="150" y1="1180" x2="400" y2="1080" class="arrow" stroke-dasharray="5,5"/>
+  
+  <line x1="500" y1="1100" x2="500" y2="1140" class="arrow"/>
+  <line x1="500" y1="1220" x2="500" y2="1260" class="arrow"/>
+  <line x1="500" y1="1300" x2="500" y2="1340" class="arrow"/>
+  
+  <line x1="400" y1="1180" x2="200" y2="1180" class="arrow" stroke="#27ae60"/>
+  <text x="280" y="1175" class="label" fill="#27ae60">CÓ</text>
+  
+  <line x1="600" y1="1180" x2="500" y2="1340" class="arrow" stroke="#e74c3c"/>
+  <text x="560" y="1260" class="label" fill="#e74c3c">KHÔNG</text>
+  
+  <line x1="850" y1="1100" x2="850" y2="1120" class="arrow"/>
+  <line x1="850" y1="1160" x2="850" y2="1180" class="arrow"/>
+  <line x1="850" y1="1220" x2="500" y2="860" class="arrow" stroke-dasharray="5,5" stroke="#27ae60"/>
+  
+  <!-- Note -->
+  <rect x="50" y="1400" width="900" height="100" fill="#fff3cd" stroke="#ffc107" stroke-width="2" rx="5"/>
+  <text x="500" y="1430" class="label" text-anchor="middle" font-weight="bold" fill="#856404" font-size="13">GHI CHÚ:</text>
+  <text x="70" y="1455" class="label" fill="#856404" font-size="11">• Retry mechanism: Tối đa 10 lần thử kết nối lại khi mất kết nối</text>
+  <text x="70" y="1475" class="label" fill="#856404" font-size="11">• Event-driven: Sử dụng Event Group để đồng bộ trạng thái giữa các task</text>
+  <text x="70" y="1495" class="label" fill="#856404" font-size="11">• Tự động reconnect: Khi nhận IP (IP_EVENT_STA_GOT_IP), reset retry counter và set WIFI_CONNECTED_BIT</text>
+</svg>
+

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1640" width="1600" height="1640">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .activity { fill: #3498db; stroke: #2980b9; stroke-width: 2; rx: 10; }
+      .activity-text { font-family: Arial, sans-serif; font-size: 12px; fill: white; text-anchor: middle; }
+      .decision { fill: #f39c12; stroke: #d68910; stroke-width: 2; }
+      .fork-join { fill: #34495e; stroke: #2c3e50; stroke-width: 2; }
+      .swimlane { fill: none; stroke: #7f8c8d; stroke-width: 2; stroke-dasharray: 5,5; }
+      .swimlane-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #2c3e50; }
+      .arrow { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .label { font-family: Arial, sans-serif; font-size: 11px; fill: #34495e; }
+      .initial { fill: #27ae60; stroke: #229954; stroke-width: 2; }
+      .final { fill: #e74c3c; stroke: #c0392b; stroke-width: 2; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="800" y="40" class="title" text-anchor="middle">ACTIVITY DIAGRAM - HỆ THỐNG ĐIỀU KHIỂN CỔNG</text>
+  
+  <!-- Swimlanes -->
+  <line x1="200" y1="80" x2="200" y2="1590" class="swimlane"/>
+  <line x1="600" y1="80" x2="600" y2="1590" class="swimlane"/>
+  <line x1="1000" y1="80" x2="1000" y2="1590" class="swimlane"/>
+  <line x1="1400" y1="80" x2="1400" y2="1590" class="swimlane"/>
+  
+  <!-- Swimlane Titles -->
+  <text x="100" y="110" class="swimlane-title" text-anchor="middle">RC522</text>
+  <text x="400" y="110" class="swimlane-title" text-anchor="middle">ESP32</text>
+  <text x="800" y="110" class="swimlane-title" text-anchor="middle">MQTT</text>
+  <text x="1200" y="110" class="swimlane-title" text-anchor="middle">Server</text>
+  
+  <!-- Initial Node -->
+  <circle cx="400" cy="180" r="15" class="initial"/>
+  
+  <!-- Initialize System -->
+  <rect x="300" y="220" width="200" height="50" class="activity"/>
+  <text x="400" y="250" class="activity-text">Khởi tạo hệ thống</text>
+  
+  <!-- Fork -->
+  <rect x="390" y="300" width="20" height="100" class="fork-join"/>
+  
+  <!-- Parallel Activities -->
+  <rect x="100" y="320" width="150" height="60" class="activity"/>
+  <text x="175" y="350" class="activity-text">RC522 Scanner 1</text>
+  <text x="175" y="370" class="activity-text">quét thẻ (Entry)</text>
+  
+  <rect x="100" y="400" width="150" height="60" class="activity"/>
+  <text x="175" y="430" class="activity-text">RC522 Scanner 2</text>
+  <text x="175" y="450" class="activity-text">quét thẻ (Exit)</text>
+  
+  <rect x="300" y="320" width="200" height="60" class="activity"/>
+  <text x="400" y="350" class="activity-text">ESP32 xử lý</text>
+  <text x="400" y="370" class="activity-text">sự kiện RFID</text>
+  
+  <rect x="650" y="320" width="200" height="60" class="activity"/>
+  <text x="750" y="350" class="activity-text">MQTT Client</text>
+  <text x="750" y="370" class="activity-text">duy trì kết nối</text>
+  
+  <rect x="1050" y="320" width="200" height="60" class="activity"/>
+  <text x="1150" y="350" class="activity-text">Server lắng nghe</text>
+  <text x="1150" y="370" class="activity-text">MQTT messages</text>
+  
+  <!-- Join -->
+  <rect x="390" y="500" width="20" height="100" class="fork-join"/>
+  
+  <!-- Card Detected Decision -->
+  <polygon points="400,640 480,680 400,720 320,680" class="decision"/>
+  <text x="400" y="680" class="activity-text" font-size="11">Thẻ được</text>
+  <text x="400" y="695" class="activity-text" font-size="11">phát hiện?</text>
+  
+  <!-- Read UID -->
+  <rect x="100" y="760" width="150" height="50" class="activity"/>
+  <text x="175" y="790" class="activity-text">Đọc UID từ thẻ</text>
+  
+  <!-- Process RFID -->
+  <rect x="300" y="760" width="200" height="50" class="activity"/>
+  <text x="400" y="790" class="activity-text">Xử lý UID</text>
+  
+  <!-- Map RFID to Plate -->
+  <rect x="300" y="840" width="200" height="50" class="activity"/>
+  <text x="400" y="870" class="activity-text">Map RFID → Plate</text>
+  
+  <!-- Get Time -->
+  <rect x="300" y="920" width="200" height="50" class="activity"/>
+  <text x="400" y="950" class="activity-text">Lấy thời gian</text>
+  
+  <!-- Build JSON -->
+  <rect x="300" y="1000" width="200" height="50" class="activity"/>
+  <text x="400" y="1030" class="activity-text">Tạo JSON payload</text>
+  
+  <!-- Publish MQTT -->
+  <rect x="650" y="1000" width="200" height="50" class="activity"/>
+  <text x="750" y="1030" class="activity-text">Publish MQTT</text>
+  
+  <!-- Server Receive -->
+  <rect x="1050" y="1000" width="200" height="50" class="activity"/>
+  <text x="1150" y="1030" class="activity-text">Nhận message</text>
+  
+  <!-- Server Process -->
+  <rect x="1050" y="1080" width="200" height="50" class="activity"/>
+  <text x="1150" y="1110" class="activity-text">Xử lý &amp; kiểm tra DB</text>
+  
+  <!-- Server Response -->
+  <rect x="1050" y="1160" width="200" height="50" class="activity"/>
+  <text x="1150" y="1190" class="activity-text">Tạo JSON response</text>
+  
+  <!-- Publish Response -->
+  <rect x="650" y="1160" width="200" height="50" class="activity"/>
+  <text x="750" y="1190" class="activity-text">Publish response</text>
+  
+  <!-- ESP32 Receive -->
+  <rect x="300" y="1160" width="200" height="50" class="activity"/>
+  <text x="400" y="1190" class="activity-text">Nhận response</text>
+  
+  <!-- Parse Response -->
+  <rect x="300" y="1240" width="200" height="50" class="activity"/>
+  <text x="400" y="1270" class="activity-text">Parse JSON</text>
+  
+  <!-- Handle Exit Code -->
+  <polygon points="400,1320 500,1360 400,1400 300,1360" class="decision"/>
+  <text x="400" y="1360" class="activity-text" font-size="11">exit_code</text>
+  
+  <!-- Display LCD -->
+  <rect x="100" y="1320" width="150" height="50" class="activity"/>
+  <text x="175" y="1350" class="activity-text">Hiển thị LCD</text>
+  
+  <!-- Control Servo -->
+  <rect x="100" y="1400" width="150" height="50" class="activity"/>
+  <text x="175" y="1430" class="activity-text">Điều khiển Servo</text>
+  
+  <!-- Timer Activity -->
+  <rect x="100" y="1480" width="150" height="50" class="activity"/>
+  <text x="175" y="1510" class="activity-text">Timer 10s</text>
+  
+  <!-- Final Node -->
+  <circle cx="400" cy="1580" r="15" class="final"/>
+  <circle cx="400" cy="1580" r="10" fill="white"/>
+  
+  <!-- Arrows -->
+  <line x1="400" y1="195" x2="400" y2="220" class="arrow"/>
+  <line x1="400" y1="270" x2="400" y2="300" class="arrow"/>
+  
+  <!-- Fork arrows -->
+  <line x1="175" y1="300" x2="175" y2="320" class="arrow"/>
+  <line x1="175" y1="380" x2="175" y2="400" class="arrow"/>
+  <line x1="400" y1="300" x2="400" y2="320" class="arrow"/>
+  <line x1="750" y1="300" x2="750" y2="320" class="arrow"/>
+  <line x1="1150" y1="300" x2="1150" y2="320" class="arrow"/>
+  
+  <!-- Join arrows -->
+  <line x1="175" y1="460" x2="175" y2="500" class="arrow"/>
+  <line x1="175" y1="540" x2="175" y2="500" class="arrow"/>
+  <line x1="400" y1="380" x2="400" y2="500" class="arrow"/>
+  <line x1="750" y1="380" x2="750" y2="500" class="arrow"/>
+  <line x1="1150" y1="380" x2="1150" y2="500" class="arrow"/>
+  
+  <line x1="400" y1="600" x2="400" y2="640" class="arrow"/>
+  
+  <!-- Decision arrows -->
+  <line x1="320" y1="680" x2="100" y2="680" class="arrow" stroke="#e74c3c"/>
+  <text x="200" y="675" class="label" fill="#e74c3c">KHÔNG</text>
+  <line x1="100" y1="680" x2="100" y2="400" class="arrow" stroke="#e74c3c"/>
+  
+  <line x1="480" y1="680" x2="400" y2="760" class="arrow" stroke="#27ae60"/>
+  <text x="450" y="720" class="label" fill="#27ae60">CÓ</text>
+  
+  <!-- Process flow -->
+  <line x1="250" y1="790" x2="300" y2="790" class="arrow"/>
+  <line x1="400" y1="810" x2="400" y2="840" class="arrow"/>
+  <line x1="400" y1="890" x2="400" y2="920" class="arrow"/>
+  <line x1="400" y1="970" x2="400" y2="1000" class="arrow"/>
+  
+  <!-- MQTT flow -->
+  <line x1="500" y1="1025" x2="650" y2="1025" class="arrow"/>
+  <line x1="750" y1="1050" x2="1050" y2="1025" class="arrow"/>
+  <line x1="1150" y1="1050" x2="1150" y2="1080" class="arrow"/>
+  <line x1="1150" y1="1130" x2="1150" y2="1160" class="arrow"/>
+  <line x1="1050" y1="1185" x2="850" y2="1185" class="arrow"/>
+  <line x1="650" y1="1210" x2="500" y2="1185" class="arrow"/>
+  <line x1="400" y1="1210" x2="400" y2="1240" class="arrow"/>
+  <line x1="400" y1="1290" x2="400" y2="1320" class="arrow"/>
+  
+  <!-- Handle flow -->
+  <line x1="300" y1="1360" x2="250" y2="1360" class="arrow"/>
+  <line x1="175" y1="1370" x2="175" y2="1320" class="arrow"/>
+  <line x1="175" y1="1370" x2="175" y2="1400" class="arrow"/>
+  <line x1="175" y1="1450" x2="175" y2="1480" class="arrow"/>
+  <line x1="175" y1="1530" x2="300" y2="1530" class="arrow"/>
+  <line x1="400" y1="1530" x2="400" y2="1580" class="arrow"/>
+  
+  <!-- Loop back -->
+  <path d="M 100 1480 Q 50 1480 50 680 Q 50 400 100 400" class="arrow" stroke="#34495e" stroke-dasharray="5,5"/>
+  <text x="30" y="1000" class="label">Vòng lặp chính</text>
+  
+  <!-- Note -->
+  <rect x="50" y="1590" width="1500" height="40" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+  <text x="800" y="1615" class="label" text-anchor="middle" font-weight="bold" fill="#2c3e50">Lưu ý: Hệ thống quay lại chờ quét thẻ sau khi xử lý xong</text>
+</svg>

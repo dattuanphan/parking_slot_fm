@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050" width="1400" height="1050">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #2c3e50; }
+      .flow-box { fill: #3498db; stroke: #2980b9; stroke-width: 2; rx: 10; }
+      .flow-text { font-family: Arial, sans-serif; font-size: 13px; fill: white; text-anchor: middle; }
+      .decision { fill: #f39c12; stroke: #d68910; stroke-width: 2; }
+      .process { fill: #27ae60; stroke: #229954; stroke-width: 2; rx: 5; }
+      .io { fill: #9b59b6; stroke: #8e44ad; stroke-width: 2; }
+      .arrow { stroke: #34495e; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .label { font-family: Arial, sans-serif; font-size: 11px; fill: #34495e; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="700" y="40" class="title" text-anchor="middle">LUỒNG DỮ LIỆU HỆ THỐNG</text>
+  
+  <!-- Start -->
+  <ellipse cx="700" cy="100" rx="80" ry="40" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+  <text x="700" y="110" class="flow-text" font-size="16" font-weight="bold">BẮT ĐẦU</text>
+  
+  <!-- Initialize NVS -->
+  <rect x="600" y="180" width="200" height="60" class="process"/>
+  <text x="700" y="210" class="flow-text" font-size="14" font-weight="bold">Khởi tạo NVS</text>
+  <text x="700" y="230" class="flow-text" font-size="11">Non-Volatile Storage</text>
+  
+  <!-- Initialize WiFi -->
+  <rect x="600" y="280" width="200" height="60" class="process"/>
+  <text x="700" y="310" class="flow-text" font-size="14" font-weight="bold">Khởi tạo WiFi</text>
+  <text x="700" y="330" class="flow-text" font-size="11">Kết nối Router</text>
+  
+  <!-- Decision: WiFi Connected? -->
+  <polygon points="700,380 750,420 700,460 650,420" class="decision"/>
+  <text x="700" y="420" class="flow-text" font-size="12">WiFi OK?</text>
+  
+  <!-- Initialize SNTP -->
+  <rect x="600" y="500" width="200" height="60" class="process"/>
+  <text x="700" y="530" class="flow-text" font-size="14" font-weight="bold">Đồng bộ thời gian</text>
+  <text x="700" y="550" class="flow-text" font-size="11">SNTP (ICT-7)</text>
+  
+  <!-- Initialize MQTT -->
+  <rect x="600" y="600" width="200" height="60" class="process"/>
+  <text x="700" y="630" class="flow-text" font-size="14" font-weight="bold">Kết nối MQTT</text>
+  <text x="700" y="650" class="flow-text" font-size="11">Subscribe topics</text>
+  
+  <!-- Initialize I2C/LCD -->
+  <rect x="600" y="700" width="200" height="60" class="process"/>
+  <text x="700" y="730" class="flow-text" font-size="14" font-weight="bold">Khởi tạo LCD</text>
+  <text x="700" y="750" class="flow-text" font-size="11">I2C, hiển thị mặc định</text>
+  
+  <!-- Initialize Servo -->
+  <rect x="600" y="800" width="200" height="60" class="process"/>
+  <text x="700" y="830" class="flow-text" font-size="14" font-weight="bold">Khởi tạo Servo</text>
+  <text x="700" y="850" class="flow-text" font-size="11">PWM, đóng cổng</text>
+  
+  <!-- Initialize RC522 -->
+  <rect x="600" y="900" width="200" height="60" class="process"/>
+  <text x="700" y="930" class="flow-text" font-size="14" font-weight="bold">Khởi tạo RC522</text>
+  <text x="700" y="950" class="flow-text" font-size="11">2 Scanner, bắt đầu scan</text>
+  
+  <!-- Main Loop - RFID Detection -->
+  <rect x="100" y="500" width="180" height="80" class="io"/>
+  <text x="190" y="530" class="flow-text" font-size="13" font-weight="bold">RC522 Scanner</text>
+  <text x="190" y="550" class="flow-text" font-size="11">Quét thẻ liên tục</text>
+  <text x="190" y="570" class="flow-text" font-size="11">Entry &amp; Exit</text>
+  
+  <!-- Card Detected -->
+  <rect x="100" y="620" width="180" height="60" class="process"/>
+  <text x="190" y="650" class="flow-text" font-size="13" font-weight="bold">Phát hiện thẻ</text>
+  <text x="190" y="670" class="flow-text" font-size="11">Đọc UID</text>
+  
+  <!-- Get Plate Number -->
+  <rect x="100" y="720" width="180" height="60" class="process"/>
+  <text x="190" y="750" class="flow-text" font-size="13" font-weight="bold">Map RFID → Plate</text>
+  <text x="190" y="770" class="flow-text" font-size="11">Hardcode mapping</text>
+  
+  <!-- Get Current Time -->
+  <rect x="100" y="820" width="180" height="60" class="process"/>
+  <text x="190" y="850" class="flow-text" font-size="13" font-weight="bold">Lấy thời gian</text>
+  <text x="190" y="870" class="flow-text" font-size="11">Format: YYYY-MM-DD HH:MM:SS</text>
+  
+  <!-- Publish MQTT -->
+  <rect x="100" y="920" width="180" height="60" class="io"/>
+  <text x="190" y="950" class="flow-text" font-size="13" font-weight="bold">Publish MQTT</text>
+  <text x="190" y="970" class="flow-text" font-size="11">JSON: rfid, time, gate, plate</text>
+  
+  <!-- MQTT Broker -->
+  <rect x="1100" y="500" width="200" height="80" class="io"/>
+  <text x="1200" y="530" class="flow-text" font-size="14" font-weight="bold">MQTT Broker</text>
+  <text x="1200" y="550" class="flow-text" font-size="11">103.126.162.37:1883</text>
+  <text x="1200" y="570" class="flow-text" font-size="11">Xử lý &amp; trả về</text>
+  
+  <!-- Server Processing -->
+  <rect x="1100" y="620" width="200" height="60" class="process"/>
+  <text x="1200" y="650" class="flow-text" font-size="13" font-weight="bold">Server xử lý</text>
+  <text x="1200" y="670" class="flow-text" font-size="11">Kiểm tra database</text>
+  
+  <!-- MQTT Response -->
+  <rect x="1100" y="720" width="200" height="60" class="io"/>
+  <text x="1200" y="750" class="flow-text" font-size="13" font-weight="bold">MQTT Response</text>
+  <text x="1200" y="770" class="flow-text" font-size="11">JSON: exit_code, status</text>
+  
+  <!-- Parse Response -->
+  <rect x="1100" y="820" width="200" height="60" class="process"/>
+  <text x="1200" y="850" class="flow-text" font-size="13" font-weight="bold">Parse JSON</text>
+  <text x="1200" y="870" class="flow-text" font-size="11">Trích xuất exit_code</text>
+  
+  <!-- Handle Exit Code -->
+  <rect x="1100" y="920" width="200" height="60" class="decision"/>
+  <text x="1200" y="950" class="flow-text" font-size="12" font-weight="bold">Xử lý exit_code</text>
+  <text x="1200" y="970" class="flow-text" font-size="10">-1, 1, 2, 3, 4</text>
+  
+  <!-- Display LCD -->
+  <rect x="900" y="720" width="150" height="60" class="io"/>
+  <text x="975" y="750" class="flow-text" font-size="12" font-weight="bold">Hiển thị LCD</text>
+  <text x="975" y="770" class="flow-text" font-size="10">WELCOME/GOOD BYE/ERROR</text>
+  
+  <!-- Control Servo -->
+  <rect x="900" y="820" width="150" height="60" class="io"/>
+  <text x="975" y="850" class="flow-text" font-size="12" font-weight="bold">Điều khiển Servo</text>
+  <text x="975" y="870" class="flow-text" font-size="10">Mở cổng (nếu exit_code=1)</text>
+  
+  <!-- Auto Close Timer -->
+  <rect x="900" y="920" width="150" height="60" class="process"/>
+  <text x="975" y="950" class="flow-text" font-size="12" font-weight="bold">Timer 10s</text>
+  <text x="975" y="970" class="flow-text" font-size="10">Tự động đóng cổng</text>
+  
+  <!-- Arrows -->
+  <line x1="700" y1="140" x2="700" y2="180" class="arrow"/>
+  <line x1="700" y1="240" x2="700" y2="280" class="arrow"/>
+  <line x1="700" y1="340" x2="700" y2="380" class="arrow"/>
+  <line x1="700" y1="460" x2="700" y2="500" class="arrow"/>
+  <line x1="700" y1="560" x2="700" y2="600" class="arrow"/>
+  <line x1="700" y1="660" x2="700" y2="700" class="arrow"/>
+  <line x1="700" y1="760" x2="700" y2="800" class="arrow"/>
+  <line x1="700" y1="860" x2="700" y2="900" class="arrow"/>
+  
+  <!-- Loop back -->
+  <path d="M 280 540 Q 50 540 50 500 Q 50 460 280 460" class="arrow" fill="none"/>
+  <text x="150" y="500" class="label">Vòng lặp chính</text>
+  
+  <!-- RFID to MQTT -->
+  <line x1="280" y1="650" x2="1100" y2="540" class="arrow"/>
+  <text x="650" y="580" class="label">Publish</text>
+  
+  <!-- MQTT to Server -->
+  <line x1="1200" y1="580" x2="1200" y2="620" class="arrow"/>
+  
+  <!-- Server to Response -->
+  <line x1="1200" y1="680" x2="1200" y2="720" class="arrow"/>
+  
+  <!-- Response to Parse -->
+  <line x1="1200" y1="780" x2="1200" y2="820" class="arrow"/>
+  
+  <!-- Parse to Handle -->
+  <line x1="1200" y1="880" x2="1200" y2="920" class="arrow"/>
+  
+  <!-- Handle to LCD -->
+  <line x1="1100" y1="750" x2="1050" y2="750" class="arrow"/>
+  
+  <!-- Handle to Servo -->
+  <line x1="1100" y1="850" x2="1050" y2="850" class="arrow"/>
+  
+  <!-- Servo to Timer -->
+  <line x1="975" y1="880" x2="975" y2="920" class="arrow"/>
+  
+  <!-- Timer back to loop -->
+  <path d="M 900 980 Q 400 980 400 540 Q 400 500 280 500" class="arrow" fill="none"/>
+  <text x="600" y="980" class="label">Quay lại quét thẻ</text>
+  
+  <!-- WiFi Fail -->
+  <line x1="650" y1="420" x2="50" y2="420" class="arrow" stroke="#e74c3c" stroke-width="2"/>
+  <text x="300" y="415" class="label" fill="#e74c3c">Retry (max 10)</text>
+  <line x1="50" y1="420" x2="50" y2="280" class="arrow" stroke="#e74c3c" stroke-width="2"/>
+  <line x1="50" y1="280" x2="600" y2="310" class="arrow" stroke="#e74c3c" stroke-width="2"/>
+  
+  <!-- Exit Code Legend -->
+  <rect x="1100" y="100" width="280" height="200" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="5"/>
+  <text x="1240" y="130" class="title" text-anchor="middle" font-size="16" fill="#2c3e50">EXIT CODES</text>
+  <text x="1110" y="160" class="label" fill="#2c3e50" font-weight="bold">-1: SERVER ERROR</text>
+  <text x="1110" y="180" class="label" fill="#2c3e50">1: SUCCESS → Mở cổng</text>
+  <text x="1110" y="200" class="label" fill="#2c3e50">2: INACTIVE CARD (entry)</text>
+  <text x="1110" y="220" class="label" fill="#2c3e50">3: NOT ENTRY YET (exit)</text>
+  <text x="1110" y="240" class="label" fill="#2c3e50">4: PLATE NOT MATCH</text>
+  <text x="1110" y="260" class="label" fill="#2c3e50">5: Khác → Unknown</text>
+  <text x="1110" y="280" class="label" fill="#2c3e50">→ Hiển thị LCD 3s</text>
+</svg>
